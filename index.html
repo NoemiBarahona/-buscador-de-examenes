@@ -10,6 +10,8 @@
   
   <!-- Estilos CSS personalizados adicionales -->
   <link rel="stylesheet" href="style.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 </head>
 <body class="bg-slate-50 font-sans min-h-screen pb-20 lg:pb-0">
 
@@ -23,8 +25,8 @@
             🧪
           </div>
           <div>
-            <h1 class="text-base sm:text-xl font-bold text-gray-900 leading-tight">Indicaciones para tomas de muestra y laboratorio</h1>
-            <p class="text-xs text-gray-500 hidden sm:block">Consulta las indicaciones exactas, horas de ayuno y recomendaciones antes de tu toma de muestras.</p>
+            <h1 class="text-base sm:text-xl font-bold text-gray-900 leading-tight">ConectaLab</h1>
+            <p class="text-xs text-gray-500 hidden sm:block">Una herramienta digital para una atención de laboratorio sin barreras.</p>
           </div>
         </div>
       </div>
@@ -75,17 +77,30 @@
     <div class="flex flex-col sm:flex-row gap-3 items-stretch">
       
       <!-- CONTENEDOR UNIFICADO: Input + Botón Cámara -->
-     <div class="relative flex-1 flex items-center">
-  <input 
-    type="text" 
-    id="searchInput" 
-    onkeyup="filterExams()" 
-    placeholder="Ej: Hemograma, Coprocultivo, Orina..." 
-    class="w-full p-3.5 sm:p-4 text-base rounded-xl border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-800 bg-white"
-  >
-</div>
+      <div class="relative flex-1 flex items-center">
+        <input 
+          type="text" 
+          id="searchInput" 
+          onkeyup="filterExams()" 
+          placeholder="Ej: Hemograma, Coprocultivo, Orina..." 
+          class="w-full p-3.5 sm:p-4 pr-12 text-base rounded-xl border border-gray-300 shadow-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 text-gray-800 bg-white"
+        >
+        
+        <!-- Botón discreto de cámara -->
+        <input type="file" id="ocrFileinput" accept="image/*" class="hidden" onchange="procesarOrdenMedica(event)">
+        <button 
+          type="button" 
+          onclick="document.getElementById('ocrFileinput').click()" 
+          class="absolute right-3.5 text-gray-400 hover:text-emerald-600 p-1 transition-colors rounded-lg flex items-center justify-center text-lg"
+          title="Subir orden médica"
+        >
+          📷
+        </button>
+
+      </div>
 
       <!-- Botón Ver todos -->
+       
       <button 
         id="showAllBtn" 
         onclick="toggleShowAll()" 
@@ -100,6 +115,10 @@
 
     </div>
 
+            <!-- Mensaje fijo de estado del escáner -->
+<div id="ocrSummaryMessage" class="hidden mt-3 p-3 bg-slate-100 border border-gray-200 text-gray-700 text-xs sm:text-sm rounded-xl flex flex-col gap-1 shadow-sm">
+  <span id="ocrSummaryText" class="font-medium"></span>
+</div>
     <!-- Indicador de Carga/Procesamiento OCR -->
     <div id="ocrStatus" class="hidden mt-2 p-2.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm rounded-xl flex items-center gap-2 shadow-sm">
       <span class="animate-spin">⏳</span>

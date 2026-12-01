@@ -380,14 +380,14 @@ function updateSelectedUI() {
         
         <div class="flex items-center justify-between">
           <h4 class="font-bold text-gray-800 text-sm truncate pr-2">${exam.nombre}</h4>
-          <button 
-            type="button"
-            onclick="toggleSelectExam('${exam.codigo}')" 
-            class="text-red-500 hover:text-red-700 font-bold text-lg leading-none px-1"
-            title="Eliminar"
-          >
-            &times;
-          </button>
+<button 
+  type="button"
+  onclick="toggleSelectExam('${exam.codigo}', '${exam.nombre}')" 
+  class="text-red-500 hover:text-red-700 font-bold text-lg leading-none px-1"
+  title="Eliminar"
+>
+  &times;
+</button>
         </div>
 
         <div class="relative rounded-lg overflow-hidden border border-emerald-100 bg-emerald-50/50 group/img">
@@ -833,6 +833,7 @@ function cerrarToastOCR() {
 }
 
 // 10. CONTROL DEL CARRITO FLOTANTE EN MÓVIL
+
 function toggleMobileCart() {
   const modal = document.getElementById('mobileCartModal');
   if (modal) {
@@ -840,3 +841,91 @@ function toggleMobileCart() {
   }
 }
 window.toggleMobileCart = toggleMobileCart;
+
+// --- 10. FUNCIONALIDAD DE ESCANEO OCR PARA ÓRDENES MÉDICAS ---
+
+async function procesarOrdenMedica(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const ocrStatus = document.getElementById('ocrStatus');
+  const ocrStatusText = document.getElementById('ocrStatusText');
+  
+  if (ocrStatus) ocrStatus.classList.remove('hidden');
+  if (ocrStatusText) ocrStatusText.textContent = "Leyendo orden médica...";
+
+  try {
+    const { data: { text } } = await Tesseract.recognize(
+      file,
+      'spa',
+      { logger: m => console.log(m) }
+    );
+
+    if (ocrStatus) ocrStatus.classList.add('hidden');
+
+    analizarTextoOrden(text);
+
+  } catch (error) {
+    console.error("Error en OCR:", error);
+    if (ocrStatus) ocrStatus.classList.add('hidden');
+    alert("Hubo un error al procesar la imagen de la orden.");
+  } finally {
+    event.target.value = '';
+  }
+}
+
+function analizarTextoOrden(textoOCR) {
+  const textoLimpio = cleanText(textoOCR);
+  const encontrados = [];
+
+  // 1. Vaciamos la lista actual de exámenes seleccionados al subir una nueva foto
+  selectedExams = [];
+
+  // 2. Buscamos de forma exacta y por sinónimos estrictamente dentro de tu JSON oficial
+  allExams.forEach(exam => {
+    if (exam.codigo === 'GUIA-SANGRE' || exam.codigo === 'GUIA-ORINA' || exam.codigo === 'GUIA-FECA') {
+      return; 
+    }
+
+    const nombreExam = cleanText(exam.nombre || '');
+    const codigoExam = cleanText(exam.codigo || '');
+    const sinonimos = (diccionarioSinonimos[exam.codigo] || []).map(s => cleanText(s));
+
+    let match = textoLimpio.includes(nombreExam) || (codigoExam && textoLimpio.includes(codigoExam));
+    
+    if (!match && sinonimos.length > 0) {
+      match = sinonimos.some(sin => textoLimpio.includes(sin));
+    }
+
+    if (match) {
+      if (!selectedExams.some(e => e.codigo === exam.codigo)) {
+        encontrados.push(exam);
+      }
+    }
+  });
+
+  // Si encontramos coincidencias, las agregamos al carrito
+  if (encontrados.length > 0) {
+    encontrados.forEach(exam => selectedExams.push(exam));
+  }
+
+  sessionStorage.setItem('selectedExams', JSON.stringify(selectedExams));
+  updateSelectedUI();
+
+  // 3. Mostrar mensaje fijo debajo del buscador
+  const summaryBox = document.getElementById('ocrSummaryMessage');
+  const summaryText = document.getElementById('ocrSummaryText');
+
+  if (summaryBox && summaryText) {
+    if (encontrados.length > 0) {
+      const nombresEncontrados = encontrados.map(e => e.nombre).join(', ');
+      summaryText.innerHTML = `✅ <strong>Exámenes encontrados y agregados (${encontrados.length}):</strong> ${nombresEncontrados}.<br><span class="text-gray-500 mt-1 block">🔍 Si la orden contiene más exámenes que no aparecieron aquí, puedes buscarlos manualmente en la barra de arriba.</span>`;
+    } else {
+      summaryText.innerHTML = `⚠️ <strong>No se reconocieron exámenes automáticamente.</strong><br><span class="text-gray-500 mt-1 block">🔍 Por favor, busca y selecciona tus exámenes de forma manual en el buscador superior.</span>`;
+    }
+    summaryBox.classList.remove('hidden');
+  }
+
+  // Notificación flotante opcional
+  mostrarNotificacionOCR(`Proceso finalizado. Se cargaron ${encontrados.length} exámenes.`, encontrados.length > 0 ? 'success' : 'warning', 5000);
+}

@@ -676,17 +676,18 @@
     "importancia": "Estudia la distribución de diferentes proteínas sanguíneas (como la albúmina y las globulinas). No equivale exactamente a una medición aislada de proteínas totales y relación A/G.",
     "imagen": "Electroforesis de proteínas.png"
   },
-  {
+{
     "codigo": "0302101",
     "nombre": "Albúmina en sangre",
     "tipo": "🩸 Muestra de Sangre",
-    "requisitos_rapidos": ["📋 Confirmar si requiere ayuno"],
+    "requisitos_rapidos": ["📋 Ayuno mínimo de 3 a 4 horas"],
     "pasos_preparacion": [
-      "Seguir las indicaciones del laboratorio.",
-      "Informar los medicamentos que utiliza habitualmente."
+      "Presentarse con un ayuno de 3 a 4 horas (se permite beber una pequeña cantidad de agua).",
+      "Evitar comidas grasas o copiosas la noche anterior.",
+      "Informar al personal de laboratorio sobre los medicamentos que utiliza habitualmente."
     ],
     "importancia": "Mide una proteína producida principalmente por el hígado y contribuye a la evaluación clínica y nutricional.",
-    "imagen": "Electroforesis de proteínas.png"
+    "imagen": "Albúmina en sangre.png"
   },
   {
     "codigo": "0302042",
@@ -1358,5 +1359,182 @@
   ],
   "importancia": "Prueba de alta sensibilidad que detecta el ARN (material genético) del virus SARS-CoV-2. Es el estándar de oro (gold standard) para el diagnóstico confirmatorio de COVID-19 activo.",
   "imagen": "Reacción de Polimerasa en Cadena (P.C.R.) en tiempo real, SARS-CoV-2 (incluye toma de muestra por hisopado nasofaríngeo).png"
-}
+},
+  {
+    "codigo": "0301036",
+    "nombre": "Hematocrito (proc. aut.)",
+    "tipo": "🩸 Muestra de Sangre",
+    "requisitos_rapidos": [
+      "📋 Confirmar indicaciones del laboratorio",
+      "🍽️ Generalmente no requiere ayuno si se solicita aislado"
+    ],
+    "pasos_preparacion": [
+      "1. Presentarse en el horario indicado para la toma de muestra.",
+      "2. Si se solicita únicamente hematocrito, generalmente no se necesita ayuno; si viene junto con otros exámenes, respetar la preparación del conjunto.",
+      "3. Informar al personal si existe anemia conocida, sangrado reciente, embarazo o tratamientos relevantes, cuando corresponda.",
+      "4. No suspender medicamentos ni suplementos por cuenta propia.",
+      "5. La muestra de sangre debe ser tomada por personal capacitado."
+    ],
+    "importancia": "Mide la proporción del volumen de sangre ocupada por los glóbulos rojos. Ayuda a evaluar anemia, deshidratación y otras alteraciones, siempre junto con la evaluación clínica.",
+    "observacion_catalogo": "El hematocrito suele formar parte del hemograma. Confirmar si se requiere una ficha independiente o si basta la ficha de hemograma.",
+    "imagen": "Hematocrito.png"
+  },
+  {
+    "codigo": "0301065",
+    "nombre": "Recuento de leucocitos, absoluto (proc. aut.)",
+    "tipo": "🩸 Muestra de Sangre",
+    "requisitos_rapidos": [
+      "📋 Confirmar indicaciones del laboratorio",
+      "🍽️ Generalmente no requiere ayuno si se solicita aislado"
+    ],
+    "pasos_preparacion": [
+      "1. Presentarse en el horario indicado para la extracción de sangre.",
+      "2. El recuento aislado generalmente no requiere ayuno; si se combina con otros análisis, seguir las indicaciones del laboratorio.",
+      "3. Informar si presenta fiebre, infección reciente o utiliza medicamentos que puedan afectar las células sanguíneas, si el personal lo consulta.",
+      "4. No suspender medicamentos por cuenta propia.",
+      "5. La muestra debe ser obtenida por personal de salud."
+    ],
+    "importancia": "Cuenta los glóbulos blancos, células que participan en la defensa del organismo. El resultado se interpreta junto con síntomas y otros exámenes.",
+    "observacion_catalogo": "El recuento de leucocitos suele venir incluido en el hemograma. Confirmar si se necesita como examen separado.",
+    "imagen": "Recuento de leucocitos.png"
+  },
+  {
+    "codigo": "0301067",
+    "nombre": "Recuento de plaquetas (absoluto)",
+    "tipo": "🩸 Muestra de Sangre",
+    "requisitos_rapidos": [
+      "📋 Confirmar indicaciones del laboratorio",
+      "🍽️ Generalmente no requiere ayuno si se solicita aislado"
+    ],
+    "pasos_preparacion": [
+      "1. Presentarse en el horario indicado para la toma de muestra.",
+      "2. El recuento aislado generalmente no requiere ayuno; si se solicita junto con otros exámenes, seguir la preparación indicada para el conjunto.",
+      "3. Informar si existen antecedentes de sangrados, moretones frecuentes o uso de anticoagulantes/antiagregantes, cuando corresponda.",
+      "4. No suspender ni cambiar medicamentos por cuenta propia.",
+      "5. La extracción debe realizarla personal capacitado."
+    ],
+    "importancia": "Cuenta las plaquetas, que ayudan a la coagulación de la sangre. Un resultado alterado requiere interpretación clínica.",
+    "observacion_catalogo": "El recuento de plaquetas suele estar incluido en el hemograma. Confirmar si se necesita una ficha independiente.",
+    "imagen": "Recuento de plaquetas.png"
+  },
+  {
+    "codigo": "0302100",
+    "nombre": "Proteínas totales en sangre",
+    "tipo": "🩸 Muestra de Sangre",
+    "requisitos_rapidos": [
+      "🍽️ Confirmar con el laboratorio si requiere ayuno",
+      "💊 Informar medicamentos y suplementos"
+    ],
+    "pasos_preparacion": [
+      "1. Revisar la orden y confirmar con el laboratorio si se solicita aislado o junto con otros exámenes.",
+      "2. El laboratorio puede indicar ayuno, especialmente si se toma junto con otros análisis; no asumir una duración universal.",
+      "3. Si se indica ayuno, seguir exactamente el horario entregado por el centro. Preguntar si se permite beber agua; habitualmente se permite agua sola.",
+      "4. Informar medicamentos, suplementos y tratamientos actuales.",
+      "5. No suspender medicamentos por cuenta propia. La muestra de sangre la toma personal capacitado."
+    ],
+    "importancia": "Mide la cantidad total de proteínas presentes en la parte líquida de la sangre, incluidas albúmina y globulinas. Ayuda a evaluar el estado nutricional, hepático, renal y algunas alteraciones inflamatorias.",
+    "observacion_catalogo": "No confundir con albúmina en sangre ni con electroforesis de proteínas: son pruebas diferentes.",
+    "imagen": "Proteínas totales en sangre.png"
+  },
+  {
+    "codigo": "0302026",
+    "nombre": "Creatinquinasa (CK total) (CPK)",
+    "tipo": "🩸 Muestra de Sangre",
+    "requisitos_rapidos": [
+      "🏃 Evitar ejercicio intenso antes de la toma según indicación del laboratorio",
+      "💊 Informar medicamentos y suplementos",
+      "🍽️ Confirmar si requiere ayuno"
+    ],
+    "pasos_preparacion": [
+      "1. Consultar al laboratorio si la solicitud requiere ayuno y cuántas horas; la preparación puede variar según los otros exámenes solicitados.",
+      "2. Evitar ejercicio intenso, levantamiento de pesas o esfuerzo muscular inusual antes de la toma. Preguntar al laboratorio cuántas horas o días de reposo recomienda para este caso.",
+      "3. Informar si hubo caídas, golpes, inyecciones intramusculares, convulsiones o ejercicio intenso reciente, porque pueden alterar el resultado.",
+      "4. Informar todos los medicamentos y suplementos, especialmente si se usan fármacos que puedan afectar el músculo.",
+      "5. No suspender medicamentos por cuenta propia. La muestra se obtiene mediante extracción de sangre."
+    ],
+    "importancia": "Mide una enzima presente principalmente en músculo esquelético, corazón y otros tejidos. Puede elevarse cuando existe lesión muscular; el resultado debe interpretarse según los antecedentes y síntomas.",
+    "observacion_catalogo": "No asignar un tiempo fijo de reposo ni una indicación de ayuno universal sin confirmar el protocolo del laboratorio.",
+    "imagen": "Creatinaquinasa CK total.png"
+  },
+  {
+    "codigo": "0306004",
+    "nombre": "Examen directo al fresco, c/s tinción (incluye Trichomonas)",
+    "tipo": "🔬 Tipo de muestra según la zona indicada en la orden",
+    "requisitos_rapidos": [
+      "📋 Confirmar de qué zona se tomará la muestra",
+      "🧴 No aplicar productos ni realizar lavados especiales sin indicación",
+      "👩‍⚕️ Puede requerir toma por personal de salud"
+    ],
+    "pasos_preparacion": [
+      "1. Antes de preparar la tarjeta, confirmar con el laboratorio qué muestra se solicita: por ejemplo, secreción vaginal, uretral, otra secreción o una muestra distinta.",
+      "2. Las indicaciones cambian según la zona y el motivo del examen; no utilizar una única preparación para todas las muestras.",
+      "3. Preguntar al centro si antes de la toma se deben evitar duchas vaginales, cremas, óvulos, lubricantes, lavados o relaciones sexuales. No asumir restricciones sin confirmación.",
+      "4. Informar tratamientos antibióticos, antimicóticos u otros medicamentos recientes; no suspenderlos por cuenta propia.",
+      "5. Si la muestra requiere toma profesional, acudir al centro y seguir las instrucciones del personal."
+    ],
+    "importancia": "Permite observar una muestra fresca al microscopio para buscar células, microorganismos u otros elementos. La utilidad y preparación dependen del tipo de muestra.",
+    "observacion_catalogo": "La orden no especifica la zona de la muestra. No publicar instrucciones definitivas hasta aclararlo con el laboratorio.",
+    "imagen": "Examen directo al fresco.png"
+  },
+  {
+    "codigo": "0306053",
+    "nombre": "Gusanos macroscópicos, diagnóstico de",
+    "tipo": "💩 Muestra de Deposición",
+    "requisitos_rapidos": [
+      "📦 Usar el recipiente indicado por el laboratorio",
+      "🚫 No mezclar con orina, agua del inodoro ni productos de limpieza",
+      "📋 Consultar cómo entregar el organismo si se observa"
+    ],
+    "pasos_preparacion": [
+      "1. Solicitar previamente al laboratorio el recipiente y las instrucciones específicas para este examen.",
+      "2. Orinar antes de recolectar para reducir el riesgo de contaminación.",
+      "3. Depositar la materia fecal en un recipiente limpio y seco o en una superficie limpia indicada por el laboratorio; evitar el contacto con agua del inodoro y orina.",
+      "4. Si se observa un gusano o fragmento, no manipularlo directamente. Consultar al laboratorio si debe introducirse en el recipiente y si requiere líquido conservante; no agregar alcohol, agua ni otros líquidos por cuenta propia.",
+      "5. Cerrar el recipiente, rotularlo con los datos solicitados y lavarse las manos.",
+      "6. Entregarlo lo antes posible y conservarlo únicamente según las instrucciones del laboratorio."
+    ],
+    "importancia": "Permite examinar visualmente un gusano o fragmento parasitario para orientar su identificación. Puede requerirse análisis adicional para confirmar la especie.",
+    "observacion_catalogo": "Confirmar con el laboratorio si la solicitud se refiere a la entrega de un organismo visible o a otro examen parasitológico.",
+    "imagen": "Estudio de gusano macroscópico.png"
+  },
+  {
+    "codigo": "0303028",
+    "nombre": "Triyodotironina (T3)",
+    "tipo": "🩸 Muestra de Sangre",
+    "requisitos_rapidos": [
+      "📋 Confirmar si la orden pide T3 total o T3 libre",
+      "💊 Informar tratamiento tiroideo, biotina y suplementos",
+      "🍽️ Confirmar si requiere ayuno por otros exámenes"
+    ],
+    "pasos_preparacion": [
+      "1. Revisar que la orden especifique T3 total o T3 libre; no son exactamente la misma determinación.",
+      "2. Confirmar con el laboratorio si se requiere ayuno. Si se toma junto con otros análisis, seguir la preparación del conjunto.",
+      "3. Informar si utiliza levotiroxina, medicamentos tiroideos, biotina o suplementos. Preguntar al laboratorio si alguno requiere un intervalo antes de la extracción.",
+      "4. No suspender ni modificar tratamientos por cuenta propia.",
+      "5. Acudir en el horario indicado para la extracción de sangre."
+    ],
+    "importancia": "Mide una hormona tiroidea y contribuye a la evaluación de la función de la tiroides. Debe interpretarse junto con TSH, T4 y el contexto clínico.",
+    "observacion_catalogo": "La orden solo dice T3. Confirmar si el establecimiento realiza T3 total, T3 libre o ambas.",
+    "imagen": "T3 triyodotironina.png"
+  },
+  {
+    "codigo": "0303027",
+    "nombre": "Tiroxina o tetrayodotironina (T4)",
+    "tipo": "🩸 Muestra de Sangre",
+    "requisitos_rapidos": [
+      "📋 Confirmar que se solicita T4 total y no T4 libre",
+      "💊 Informar tratamiento tiroideo, biotina y suplementos",
+      "🍽️ Confirmar si requiere ayuno por otros exámenes"
+    ],
+    "pasos_preparacion": [
+      "1. Verificar en la orden que se solicita T4 total; no confundir con T4 libre.",
+      "2. Consultar al laboratorio si requiere ayuno. Si se toma junto con otros exámenes, seguir las indicaciones del conjunto.",
+      "3. Informar el uso de levotiroxina, otros tratamientos tiroideos, biotina y suplementos.",
+      "4. Consultar al equipo de salud si la extracción debe realizarse antes o después de la dosis habitual. No cambiar el horario ni suspender medicamentos por cuenta propia.",
+      "5. Presentarse a la hora indicada para la toma de sangre."
+    ],
+    "importancia": "Mide la cantidad total de tiroxina en la sangre, incluida la fracción unida a proteínas y la fracción libre. Ayuda a evaluar la función tiroidea junto con otros resultados.",
+    "observacion_catalogo": "Confirmar disponibilidad y código exacto de T4 total en el laboratorio.",
+    "imagen": "Tiroxina total T4.png"
+  }
 ]
