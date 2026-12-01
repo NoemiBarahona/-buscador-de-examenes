@@ -152,10 +152,12 @@ async function obtenerRutaConRespaldo(exam = {}) {
 
 // 4. RENDERIZADO DE INTERFAZ (Tarjetas de Exámenes)
 
+// 4. RENDERIZADO DE INTERFAZ (Tarjetas de Exámenes)
+
 function renderExams(exams) {
   const container = document.getElementById('examsContainer');
   if (!container) return;
-  
+
   container.innerHTML = '';
 
   if (!exams || exams.length === 0) {
@@ -164,14 +166,22 @@ function renderExams(exams) {
   }
 
   exams.forEach(exam => {
-    const isSelected = selectedExams.some(e => e.codigo === exam.codigo);
+    const isSelected = selectedExams.some(
+      e => e.codigo === exam.codigo && e.nombre === exam.nombre
+    );
 
-    const requisitosHTML = Array.isArray(exam.requisitos_rapidos) 
-      ? exam.requisitos_rapidos.map(r => `<span class="inline-block bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded-md font-medium mr-1 mb-1">${r}</span>`).join('')
+    const requisitosHTML = Array.isArray(exam.requisitos_rapidos)
+      ? exam.requisitos_rapidos
+          .map(
+            r =>
+              `<span class="inline-block bg-slate-100 text-slate-700 text-xs px-2 py-0.5 rounded-md font-medium mr-1 mb-1">${r}</span>`
+          )
+          .join('')
       : '';
 
     const card = document.createElement('div');
-    card.className = "bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-gray-200 transition-all hover:shadow-md flex flex-col justify-between";
+    card.className =
+      'bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-gray-200 transition-all hover:shadow-md flex flex-col justify-between';
     card.innerHTML = `
       <div>
         <div class="pb-3 border-b border-gray-100">
@@ -179,13 +189,12 @@ function renderExams(exams) {
             <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md inline-block">
               Código: ${exam.codigo}
             </span>
-<button 
-  type="button"
-  onclick="abrirModalImagenPorExamen('${exam.codigo}', '${exam.nombre}')"
-  class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1 shrink-0"
->
-  🖼️ Ver Guía
-</button>
+            <button 
+              type="button"
+              class="ver-guia-btn bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1 rounded-xl text-xs font-semibold transition-colors flex items-center gap-1 shrink-0"
+            >
+              🖼️ Ver Guía
+            </button>
           </div>
           <h3 class="text-base sm:text-xl font-bold text-gray-800">${exam.nombre}</h3>
         </div>
@@ -207,10 +216,9 @@ function renderExams(exams) {
       <div class="pt-4 mt-4 sm:flex sm:justify-end border-t border-gray-100">
         <button 
           type="button"
-          onclick="toggleSelectExam('${exam.codigo}', '${exam.nombre}')"
-          class="w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 shrink-0 ${
-            isSelected 
-              ? 'bg-red-50 text-red-600 hover:bg-red-100 border border-red-200' 
+          class="toggle-select-btn w-full sm:w-auto px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center justify-center gap-1.5 shrink-0 ${
+            isSelected
+              ? 'bg-red-50 text-red-600 hover:bg-red-100 border border-red-200'
               : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm'
           }"
         >
@@ -218,6 +226,21 @@ function renderExams(exams) {
         </button>
       </div>
     `;
+
+    const verGuiaBtn = card.querySelector('.ver-guia-btn');
+    if (verGuiaBtn) {
+      verGuiaBtn.addEventListener('click', () => {
+        abrirModalImagenPorExamen(exam.codigo, exam.nombre);
+      });
+    }
+
+    const toggleBtn = card.querySelector('.toggle-select-btn');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        toggleSelectExam(exam.codigo, exam.nombre);
+      });
+    }
+
     container.appendChild(card);
   });
 }

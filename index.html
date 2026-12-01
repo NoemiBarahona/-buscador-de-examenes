@@ -15,27 +15,36 @@
 </head>
 <body class="bg-slate-50 font-sans min-h-screen pb-20 lg:pb-0">
 
-  <!-- 1. ENCABEZADO PRINCIPAL (Sticky Header) -->
-  <header class="sticky top-0 z-40 bg-white border-b border-gray-200 py-3 sm:py-4 px-4 sm:px-6 shadow-sm min-h-[68px] flex items-center">
-    <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-3">
-      <!-- Logotipo y título -->
-      <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl sm:text-2xl font-bold shadow-sm shrink-0">
-            🧪
-          </div>
-          <div>
-            <h1 class="text-base sm:text-xl font-bold text-gray-900 leading-tight">ConectaLab</h1>
-            <p class="text-xs text-gray-500 hidden sm:block">Una herramienta digital para una atención de laboratorio sin barreras.</p>
-          </div>
-        </div>
+<!-- 1. ENCABEZADO PRINCIPAL (Sticky Header) -->
+<header class="sticky top-0 z-40 bg-white border-b border-gray-200 py-2.5 sm:py-4 px-4 sm:px-6 shadow-sm">
+  <div class="max-w-7xl mx-auto w-full flex flex-col md:flex-row md:items-center md:justify-between gap-1.5 md:gap-3">
+    
+    <!-- Fila superior: Logo + ConectaLab -->
+    <div class="flex items-center gap-2.5 sm:gap-3">
+      <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg sm:text-2xl font-bold shadow-sm shrink-0">
+        🧪
       </div>
-      <!-- Badge informativo de escritorio -->
-      <div class="hidden md:flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg shrink-0">
-        <span>✅ Preparación de Exámenes</span>
+      <div>
+        <h1 class="text-base sm:text-xl font-bold text-gray-900 leading-tight">ConectaLab</h1>
+        <!-- En escritorio va aquí debajo del título -->
+        <p class="hidden md:block text-xs text-gray-500 mt-0.5">
+          Una herramienta digital para una atención de laboratorio sin barreras.
+        </p>
       </div>
     </div>
-  </header>
+
+    <!-- En móvil va abajo con todo el ancho disponible -->
+    <p class="md:hidden text-[11px] text-gray-500 text-center leading-tight border-t border-gray-100 pt-1.5">
+      Una herramienta digital para una atención de laboratorio sin barreras.
+    </p>
+
+    <!-- Badge informativo de escritorio -->
+    <div class="hidden md:flex items-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-lg shrink-0">
+      <span>✅ Preparación de Exámenes</span>
+    </div>
+
+  </div>
+</header>
 
   <!-- 2. CONTENIDO PRINCIPAL -->
   <main class="max-w-7xl mx-auto p-4 sm:p-6 space-y-6">
